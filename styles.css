@@ -1,0 +1,67 @@
+:root{
+  --bg:#ffffff;
+  --card:#fbfcfa;
+  --muted:#3d3d3d;
+  --text:#1b1b1b;
+  --accent:#2b4a2b; /* refined army olive */
+  --accent-2:#57663f;
+  --glass: rgba(0,0,0,0.06);
+  font-family: "Cal Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+.container{max-width:880px;margin:32px auto;padding:22px;perspective:900px}
+
+.site-head{padding:14px 8px 20px;border-bottom:2px solid rgba(87,102,63,0.08);margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.site-head .head-left{display:flex;align-items:center;gap:12px}
+.badge{flex:0 0 44px;filter:drop-shadow(0 8px 10px rgba(43,74,43,0.06));border-radius:6px}
+.site-head h1{font-size:1.35rem;margin:0;color:var(--accent);letter-spacing:0.2px;font-weight:700}
+.site-head .subtitle{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+/* subtle camo stripe below header */
+.site-head::after{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--accent) 0 20%,transparent 20% 40%,var(--accent-2) 40% 60%,transparent 60% 80%,var(--accent) 80% 100%);opacity:0.12;margin-top:10px;border-radius:4px}
+
+.lessons{padding-left:18px;margin:0}
+.lessons li{margin:14px 0;padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--card),#f7f9f6);box-shadow:0 8px 20px rgba(20,30,10,0.04);transition:transform .32s cubic-bezier(.2,.9,.2,1), box-shadow .32s, border-color .18s; border:1px solid rgba(89,107,63,0.06);transform-origin:center;will-change:transform,opacity}
+.lessons li:hover{transform:translateY(-10px) rotateX(3deg) scale(1.01);box-shadow:0 34px 60px rgba(12,22,8,0.08);border-color:rgba(47,79,47,0.14)}
+.lessons h2{font-size:1.02rem;margin:0 0 8px;color:var(--accent);font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem}
+.lesson-date{font-size:.85rem;color:var(--accent-2);font-weight:700}
+
+.lessons p{margin:0;color:var(--muted);line-height:1.45;font-size:0.98rem}
+
+/* small rank marks on each item to give a "patch" feel */
+.lessons li::before{content:"";width:8px;height:32px;background:linear-gradient(180deg,var(--accent),var(--accent-2));border-radius:6px;display:inline-block;margin-right:12px;vertical-align:middle;transform:translateY(2px);box-shadow:inset 0 -6px 8px rgba(0,0,0,0.06)}
+/* ensure text remains aligned after pseudo element */
+.lessons li > h2, .lessons li > p{display:inline-block;width:calc(100% - 52px);vertical-align:middle}
+
+/* footer refined */
+.site-foot{max-width:880px;margin:22px auto;padding:12px 20px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--glass);font-size:.9rem}
+.site-foot .foot-right{opacity:.95;color:var(--accent-2);font-weight:600}
+.site-foot .foot-left{font-weight:600;color:var(--accent)}
+
+/* entrance animation smoother stagger */
+html:not(.render-ready) .lessons li{opacity:0;transform:translateY(14px) rotateX(2deg)}
+html.render-ready .lessons li{animation:fadeUp .56s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--ani-delay,0s)}
+html.render-ready .lessons li:nth-child(odd){animation-delay:.04s}
+html.render-ready .lessons li:nth-child(even){animation-delay:.08s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px) rotateX(2deg)}to{opacity:1;transform:translateY(0) rotateX(0deg)}}
+
+/* subtle focus for accessibility */
+.lessons li:focus-within{outline:2px solid rgba(43,74,43,0.12);outline-offset:4px}
+
+/* respect user motion preference */
+@media (prefers-reduced-motion: reduce){
+  .lessons li, html:not(.render-ready) .lessons li, html.render-ready .lessons li{animation:none;transition:none;transform:none;opacity:1}
+}
+
+/* mobile tweaks */
+@media (max-width:420px){
+  .container{padding:12px;margin:12px}
+  h1{font-size:1.05rem}
+  .lessons h2{font-size:.98rem}
+  .lessons p{font-size:.96rem}
+  .site-foot{padding:10px 12px;font-size:.86rem;flex-direction:column;gap:6px;align-items:flex-start}
+  .lessons li::before{display:none}
+  .site-head{padding-bottom:8px}
+  .lessons li > h2, .lessons li > p{display:block;width:100%}
+}
